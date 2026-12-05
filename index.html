@@ -179,6 +179,14 @@
   .group-photo img{width:100%;display:block;aspect-ratio:21/9;object-fit:cover;object-position:center 40%}
   .group-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;background:linear-gradient(transparent,rgba(7,7,12,.9));font-size:.9rem;color:var(--muted)}
 
+  .ime-box{display:flex;align-items:center;gap:18px;margin-top:16px;padding:18px 22px;border-radius:var(--r);text-decoration:none;color:var(--text);
+    background:linear-gradient(120deg,rgba(255,79,163,.14),rgba(139,92,246,.12) 55%,rgba(34,211,238,.12));border:1px solid #3a2c4f;transition:.25s}
+  .ime-box:hover{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 14px 40px -18px rgba(255,79,163,.6)}
+  .ime-ico{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;background:rgba(255,255,255,.06);flex-shrink:0}
+  .ime-txt b{display:block;font-family:"Space Grotesk";font-size:1.2rem}
+  .ime-txt small{color:var(--muted);font-size:.9rem}
+  .ime-go{margin-left:auto;font-weight:600;font-size:.92rem;padding:10px 16px;border-radius:12px;background:var(--grad);color:#07070c;white-space:nowrap}
+  @media (max-width:640px){.ime-box{flex-wrap:wrap}.ime-go{margin-left:0}}
   .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
   .year{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.2s}
   .year:hover{border-color:#3a3a5c}
@@ -231,7 +239,7 @@
       <div>
         <span class="badge"><span class="dot"></span>Programa de Educação Tutorial · UFU · Uberlândia-MG</span>
         <h1>Matemática que vai <span class="grad-text">além da sala de aula.</span></h1>
-        <p class="lead">Somos o PET Matemática da Universidade Federal de Uberlândia: um grupo de estudantes do curso de Matemática que faz pesquisa, ensino e extensão sob orientação de um tutor desde 1992.</p>
+        <p class="lead">Somos o PET Matemática da Universidade Federal de Uberlândia: um grupo de estudantes do curso de Matemática do IME (Instituto de Matemática e Estatística) que desenvolve pesquisa, ensino e extensão sob a orientação de um tutor.</p>
         <div class="cta">
           <a href="#atividades" class="btn btn-primary">Ver atividades →</a>
           <a href="#sobre" class="btn btn-ghost">Conheça o PET</a>
@@ -249,6 +257,12 @@
       <div class="stat"><b class="grad-text">12</b><span>estudantes bolsistas com um tutor</span></div>
       <div class="stat"><b class="grad-text">R$ 700</b><span>de bolsa mensal</span></div>
     </div>
+
+    <a class="ime-box reveal" href="https://vem-pro-ime.github.io/" target="_blank" rel="noopener">
+      <span class="ime-ico">🎓</span>
+      <span class="ime-txt"><b>Conheça os cursos do IME</b><small>Matemática e Ciência de Dados e Estatística na UFU: pública e gratuita</small></span>
+      <span class="ime-go">Vem pro IME ↗</span>
+    </a>
   </div>
 </header>
 
