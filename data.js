@@ -16,11 +16,11 @@ const PESSOAS = [
   { nome: "Thamires Sartori Pereira", papel: "bolsista", inicio: "03/2024", email: "thamires.sartori@ufu.br" },
   { nome: "Theo Marques Rodrigues Teófilo", papel: "bolsista", inicio: "04/2025", email: "theo.teofilo@ufu.br" },
   { nome: "Ryan Gabriel Devoti Peres", papel: "bolsista", inicio: "07/2026", email: "ryan.peres@ufu.br" },
+  { nome: "Luiz Felipe Andrade Dos Reis", papel: "bolsista", inicio: "07/2026", email: "luizfelipe2588@ufu.br" },
 
   { nome: "Luana Feitoza Groetares Medeiros Barbosa", papel: "nao-bolsista", inicio: "07/2026", email: "luana_barbosa@ufu.br" },
   { nome: "Isabela Oliveira Carvalho", papel: "nao-bolsista", inicio: "07/2026", email: "isaolicar@ufu.br" },
   { nome: "Jefferson Hunt Ferreira do Amaral", papel: "nao-bolsista", inicio: "07/2026", email: "jefferson.amaral@ufu.br" },
-  { nome: "Luiz Felipe Andrade Dos Reis", papel: "nao-bolsista", inicio: "07/2026", email: "luizfelipe2588@ufu.br" },
 
   { nome: "Marcus Augusto Bronzi", papel: "ex-tutor", inicio: "01/2020", fim: "01/2026" },
   { nome: "Elisa Regina dos Santos", papel: "ex-tutor", inicio: "08/2016", fim: "01/2020" },
@@ -61,7 +61,6 @@ const PESSOAS = [
 /* area: pura | apl | edu   ·   grupo: atual (pesquisas em andamento) | ex (pesquisas anteriores) */
 const PESQUISAS = [
   { titulo: "Geometrias Não Euclidianas: Grafos e a construção teórica de um braço robótico", estudante: "Enrique Barbosa Oliveira", orientador: "Túlio Vales Deslandes Ferreira", area: "apl", grupo: "atual" },
-  { titulo: "Irracionalidade de Números Bem Conhecidos", estudante: "Robert Vieira de Araujo", orientador: "Victor Gonzalo Lopez Neumann", area: "pura", grupo: "atual" },
   { titulo: "O Ensino de Matemática para Estudantes com Síndrome de Down", estudante: "Carolina Silva Alves", orientador: "Ana Cláudia Molina Zaqueu Xavier", area: "edu", grupo: "atual" },
   { titulo: "Clássicos da Teoria Topológica de Coincidências", estudante: "Kaic Porfírio Almeida", orientador: "Marcio Colombo Fenille", area: "pura", grupo: "atual" },
   { titulo: "Tecendo Histórias e Desafios da Implementação da Educação Inclusiva no Brasil", estudante: "Inaya Faria Nomura", orientador: "Ana Cláudia Molina Zaqueu Xavier", area: "edu", grupo: "atual" },
@@ -72,6 +71,7 @@ const PESQUISAS = [
   { titulo: "Cálculo Analítico e Numérico dos Autovalores e Autovetores de Matrizes", estudante: "Gabriel Melo Gomes Pereira", orientador: "Santos Alberto Enriquez Remigio", area: "apl", grupo: "atual" },
   { titulo: "Funções contínuas que não possuem derivada em nenhum ponto", estudante: "Elmira Rosa Silva de Melo", orientador: "Elisa Regina dos Santos", area: "pura", grupo: "atual" },
 
+  { titulo: "Irracionalidade de Números Bem Conhecidos", estudante: "Robert Vieira de Araujo", orientador: "Victor Gonzalo Lopez Neumann", area: "pura", grupo: "ex" },
   { titulo: "Geometrias Não Euclidianas: a Geometria da Relatividade e aplicações", estudante: "Fernando Henrique Vital Filho", orientador: "Edson Agustini e Gabriel Teófilo Dias Pedrosa", area: "pura", grupo: "ex" },
   { titulo: "Dicionário de Álgebra-Geometria", estudante: "Victor Cruz Borges", orientador: "Victor Gonzalo Lopez Neumann", area: "pura", grupo: "ex" },
   { titulo: "Modelo Descrito por Equações Diferenciais Fracionárias", estudante: "Fernanda de Andrade Flor", orientador: "Rafael Antônio Rossato", area: "apl", grupo: "ex" },
