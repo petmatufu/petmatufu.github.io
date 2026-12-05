@@ -6,6 +6,7 @@
 <title>PET Matemática · UFU</title>
 <meta name="description" content="Programa de Educação Tutorial do curso de Matemática da Universidade Federal de Uberlândia.">
 <meta name="theme-color" content="#07070c">
+<link rel="icon" href="fotos/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -155,6 +156,29 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
 
+  /* fotos */
+  .hero-bg{position:absolute;inset:0;z-index:-2;background:url(fotos/grupo.jpg) center 35%/cover no-repeat;opacity:.28;filter:saturate(.9)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 8%,rgba(7,7,12,.75) 50%,rgba(7,7,12,.55)),linear-gradient(0deg,var(--bg),transparent 40%)}
+  .logo img{width:34px;height:34px;object-fit:contain}
+  .av{overflow:hidden}
+  .av img{width:100%;height:100%;object-fit:cover;display:block}
+  a.member,a.tutor{text-decoration:none;color:inherit;cursor:pointer}
+  a.member:hover{border-color:var(--pink)}
+  .member .go{margin-left:auto;color:var(--muted);transition:.2s}
+  a.member:hover .go{color:var(--pink);transform:translateX(3px)}
+  .r-item .who{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.8rem;color:var(--muted);text-decoration:none}
+  .r-item .who img{width:24px;height:24px;border-radius:7px;object-fit:cover}
+  a.who:hover{color:var(--pink)}
+  .alumni{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:6px 20px 20px}
+  .alumni a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;text-decoration:none;border:1px solid transparent;transition:.2s}
+  .alumni a:hover{border-color:var(--line);background:var(--panel)}
+  .alumni a img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+  .alumni a b{display:block;font-size:.88rem;font-weight:600;line-height:1.25}
+  .alumni a span{font-family:"JetBrains Mono";font-size:.72rem;color:var(--muted)}
+  .group-photo{margin-top:40px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative}
+  .group-photo img{width:100%;display:block;aspect-ratio:21/9;object-fit:cover;object-position:center 40%}
+  .group-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;background:linear-gradient(transparent,rgba(7,7,12,.9));font-size:.9rem;color:var(--muted)}
+
   @media (max-width:900px){
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .canvas-box{max-width:340px;order:-1}
@@ -173,13 +197,13 @@
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a href="#inicio" class="logo"><span class="logo-mark">π</span>PET Matemática</a>
+    <a href="#inicio" class="logo"><img src="fotos/logo.png" alt="Logo PETMAT">PET Matemática</a>
     <ul class="links" id="links">
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#atividades">Atividades</a></li>
       <li><a href="#pesquisa">Pesquisa</a></li>
       <li><a href="#integrantes">Integrantes</a></li>
-      <li><a href="#relatorios">Relatórios</a></li>
+      <li><a href="#relatorios">Documentos</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
     <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
@@ -188,6 +212,7 @@
 
 <!-- HERO -->
 <header class="hero" id="inicio">
+  <div class="hero-bg" role="img" aria-label="Foto do grupo PET Matemática"></div>
   <div class="glow" style="width:520px;height:520px;background:var(--pink);top:-120px;left:-160px"></div>
   <div class="glow" style="width:480px;height:480px;background:var(--violet);bottom:-120px;right:-140px"></div>
   <div class="wrap">
@@ -302,14 +327,12 @@
       <span class="eyebrow">// quem somos</span>
       <h2 class="sec-title">Integrantes</h2>
     </div>
-    <div class="card tutor reveal">
-      <div class="av" style="background:var(--grad)">GA</div>
-      <div>
-        <small>TUTOR</small>
-        <h3>Prof. Dr. Germano Abud de Rezende</h3>
-        <a href="mailto:germano.abud@ufu.br">germano.abud@ufu.br</a>
-      </div>
-    </div>
+    <figure class="group-photo reveal">
+      <img src="fotos/grupo.jpg" alt="Foto do grupo PET Matemática UFU" loading="lazy">
+      <figcaption>O grupo PET Matemática · UFU</figcaption>
+    </figure>
+    <div id="tutor-box"></div>
+    <p class="sec-sub" style="margin-top:28px;font-size:.92rem">Clique em um integrante para ver o perfil, com foto, data de ingresso e pesquisa.</p>
     <h3 class="group-title">Petianos bolsistas <span class="n" id="n-b"></span></h3>
     <div class="members" id="m-b"></div>
     <h3 class="group-title">Petianos não-bolsistas <span class="n" id="n-nb"></span></h3>
@@ -332,10 +355,13 @@
     <div class="card docs reveal">
       <div>
         <span class="eyebrow">// transparência</span>
-        <h2 class="sec-title" style="font-size:2rem">Relatórios e planejamentos</h2>
-        <p class="sec-sub">Os relatórios e planejamentos anuais do grupo ficam reunidos em um só lugar.</p>
+        <h2 class="sec-title" style="font-size:2rem">Documentos do grupo</h2>
+        <p class="sec-sub">Regimento interno, relatórios e planejamentos anuais do PET Matemática.</p>
       </div>
-      <a class="btn btn-primary" href="https://sites.google.com/view/petmatematicaufu/relat%C3%B3riosplanejamentos" target="_blank" rel="noopener">Acessar documentos ↗</a>
+      <div class="cta" style="margin-top:0">
+        <a class="btn btn-primary" href="docs/regimento-interno-2026.pdf" target="_blank" rel="noopener">📄 Regimento Interno (2026)</a>
+        <a class="btn btn-ghost" href="https://sites.google.com/view/petmatematicaufu/relat%C3%B3riosplanejamentos" target="_blank" rel="noopener">Relatórios e planejamentos ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -377,6 +403,7 @@
   </div>
 </footer>
 
+<script src="data.js"></script>
 <script>
 /* ---------- DADOS ---------- */
 const ATIV = {
@@ -405,88 +432,29 @@ const ATIV = {
 const COLORS=["var(--pink)","var(--violet)","var(--cyan)","var(--yellow)","var(--green)"];
 const BASE="https://sites.google.com/view/petmatematicaufu/";
 
-const PESQ_CUR=[
-  ["Geometrias Não Euclidianas: Grafos e a construção teórica de um braço robótico","apl"],
-  ["Irracionalidade de Números Bem Conhecidos","pura"],
-  ["O Ensino de Matemática para Estudantes com Síndrome de Down","edu"],
-  ["Clássicos da Teoria Topológica de Coincidências","pura"],
-  ["Tecendo Histórias e Desafios da Implementação da Educação Inclusiva no Brasil","edu"],
-  ["Classificação e Construção Dinâmica dos Poliedros de Catalan no Aplicativo GeoGebra","pura"],
-  ["Explorando Teoremas de Ponto Fixo em Espaços Métricos e suas Aplicações Práticas","pura"],
-  ["Método das Linhas para a Equação de Difusão Unidimensional","apl"],
-  ["Introdução à Teoria de Reticulados de Banach","pura"],
-  ["Cálculo Analítico e Numérico de Autovalores e Autovetores de Matrizes","apl"],
-  ["Funções contínuas que não possuem derivada em nenhum ponto","pura"]
-];
-const PESQ_EX=[
-  ["Geometrias Não Euclidianas: a Geometria da Relatividade e aplicações","pura"],
-  ["Dicionário de Álgebra-Geometria","pura"],
-  ["Modelo Descrito por Equações Diferenciais Fracionárias","apl"],
-  ["Módulos e Ends de Grupos","pura"],
-  ["Ensinando e Aprendendo Matemática com Arte","edu"],
-  ["Revisão sobre Pesquisas Brasileiras que Abordam o Ensino de Matemática em Escolas Rurais","edu"],
-  ["Sobre Espaços Contráteis","pura"],
-  ["Sistemas de Controle em Grupos de Lie Lineares","pura"],
-  ["Raízes Polinomiais e Origamis: o Método de Lill","pura"],
-  ["Período 3 implica caos e uma sequência de Fibonacci","pura"],
-  ["Teoremas de Sylow e aplicações","pura"],
-  ["Classificação de cônicas e quádricas","pura"],
-  ["Sistemas dinâmicos hiperbólicos: primeiros teoremas","pura"],
-  ["Introdução à Análise Funcional","pura"],
-  ["Introdução à Teoria de Homotopia e à Teoria de Homologia Singular","pura"],
-  ["Álgebra Comutativa com uma Introdução à Teoria de Códigos","pura"],
-  ["Aspectos analíticos e algébricos dos números primos","pura"],
-  ["Quasegrupos, loops e loops de Moufang","pura"],
-  ["Quasedeterminantes e os teoremas de Bezout e Vieta para anéis não-comutativos","pura"]
-];
-const AREA={pura:["PURA","t-pura","Matemática Pura"],apl:["APLIC","t-apl","Matemática Aplicada"],edu:["EDUC","t-edu","Educação Matemática"]};
-
-const BOLS=[
-  ["Amanda Florentino de Araujo","03/2024"],["Elmira Rosa Silva de Melo","12/2022"],["Enrique Barbosa Oliveira","03/2024"],
-  ["Gabriel Melo Gomes Pereira","12/2022"],["Gabriela Alonso Pereira Badiglian","04/2025"],["Gustavo Zago Barbosa","04/2025"],
-  ["Joangelo Marins Alves","03/2024"],["Kaic Porfírio Almeida","03/2024"],["Thamires Sartori Pereira","03/2024"],
-  ["Theo Marques Rodrigues Teófilo","04/2025"],["Ryan Gabriel Devoti Peres","07/2026"]
-];
-const NBOLS=[
-  ["Luana Feitoza Groetares Medeiros Barbosa","07/2026"],["Isabela Oliveira Carvalho","07/2026"],
-  ["Jefferson Hunt Ferreira do Amaral","07/2026"],["Luiz Felipe Andrade Dos Reis","07/2026"]
-];
-const EXTUT=[
-  ["Marcus Augusto Bronzi","01/2020 – 01/2026"],["Elisa Regina dos Santos","08/2016 – 01/2020"],
-  ["Marcos Antônio da Câmara","08/2004 – 07/2016"],["César Guilherme de Almeida","08/2003 – 07/2005"],
-  ["Walter dos Santos Motta Junior","01/1999 – 07/2003"],["Geraldo Márcio de Azevedo Botelho","08/1996 – 12/1998"],
-  ["Luiz Alberto Duran Salomão","06/1994 – 07/1996"],["Luis Antônio Benedetti","04/1992 – 05/1994"]
-];
-const EXPET=[
-  ["Robert Vieira de Araujo","04/2023 – 07/2026"],["Carolina Silva Alves","04/2023 – 03/2026"],["Lorena Bezerra de Almeida","12/2022 – 03/2026"],
-  ["Inaya Faria Nomura","03/2024 – 03/2026"],["Fernando Henrique Vital Filho","04/2023 – 01/2025"],["Andréia Silva Figueredo","06/2022 – 05/2024"],
-  ["Fernanda de Andrade Flor","09/2019 – 04/2024"],["Victor Cruz Borges","07/2019 – 02/2024"],["Mateus Fernando Araújo Silva","07/2021 – 02/2024"],
-  ["Giovanna Soares Vieira","04/2023 – 01/2024"],["Dara Figueira Moraes","06/2022 – 01/2024"],["Julia Bernardes Coelho","03/2019 – 06/2023"],
-  ["Anna Julia Reliquias da Cunha","12/2022 – 06/2023"],["Dhara Cristina de Freitas Lago Grande","07/2017 – 03/2023"],["Guilherme Daniel Nogueira","02/2021 – 03/2023"],
-  ["Marcos Gervásio Da Silva Júnior","08/2019 – 03/2023"],["Samir de Santi","09/2021 – 01/2023"],["Roney Andrade da Silva","12/2020 – 10/2022"],
-  ["Laura Barbosa Goulart","12/2020 – 10/2022"],["Victor Rodrigues Silva","12/2020 – 09/2022"],["Leonardo Henrique Soria","07/2021 – 12/2021"],
-  ["Ana Laura Mendonça Marangoni","05/2018 – 09/2021"],["Gabriel Simão Mucci","07/2019 – 05/2021"],["Tiago Aprigio Bezerra Meireles","05/2017 – 12/2020"],
-  ["Gabriela Gomes Gularte","07/2017 – 09/2020"]
-];
-
 /* ---------- RENDER ---------- */
 const $=s=>document.querySelector(s);
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 for(const k in ATIV){
   $("#"+k).innerHTML=ATIV[k].map(([ic,t,d,link],i)=>{
     const c=COLORS[i%COLORS.length];
     return `<div class="card act"><div class="ico" style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${ic}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${link?`<a href="${BASE+link}" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:${c};font-size:.88rem;text-decoration:none">Saiba mais ↗</a>`:""}</div>`;
   }).join("");
 }
-const rItem=([t,a])=>`<div class="r-item" data-a="${a}"><span class="r-tag ${AREA[a][1]}">${AREA[a][0]}</span><p>${esc(t)}<small>${AREA[a][2]}</small></p></div>`;
-$("#r-cur").innerHTML=PESQ_CUR.map(rItem).join("");
-$("#r-ex").innerHTML=PESQ_EX.map(rItem).join("");
-const initials=n=>{const p=n.split(" ").filter(w=>w.length>2||/^[A-Z]/.test(w));return (p[0][0]+p[p.length-1][0]).toUpperCase()};
-const mem=(arr,i0=0)=>arr.map(([n,d],i)=>`<div class="member"><div class="av" style="background:${COLORS[(i+i0)%COLORS.length]}">${initials(n)}</div><div><b>${esc(n)}</b><span>desde ${d}</span></div></div>`).join("");
-$("#m-b").innerHTML=mem(BOLS); $("#m-nb").innerHTML=mem(NBOLS,2);
-$("#n-b").textContent=BOLS.length; $("#n-nb").textContent=NBOLS.length;
-const alum=arr=>arr.map(([n,p])=>`<div>${esc(n)}<span>${p}</span></div>`).join("");
-$("#ex-tut").innerHTML=alum(EXTUT); $("#ex-pet").innerHTML=alum(EXPET);
+const img=(p,alt)=>`<img src="${p.foto}" alt="${esc(alt||p.nome)}" loading="lazy">`;
+const rItem=r=>{const A=AREAS[r.area],p=pessoaPorNome(r.estudante);
+  const who=p?`<a class="who" href="${linkPerfil(p)}">${img(p)}${esc(r.estudante)} · orient. ${esc(r.orientador)}</a>`:`<span class="who">${esc(r.estudante)} · orient. ${esc(r.orientador)}</span>`;
+  return `<div class="r-item" data-a="${r.area}"><span class="r-tag ${A[1]}">${A[0]}</span><p>${esc(r.titulo)}<small>${A[2]}</small>${who}</p></div>`};
+$("#r-cur").innerHTML=PESQUISAS.filter(r=>r.grupo==="atual").map(rItem).join("");
+$("#r-ex").innerHTML=PESQUISAS.filter(r=>r.grupo==="ex").map(rItem).join("");
+const tutor=PESSOAS.find(p=>p.papel==="tutor");
+$("#tutor-box").innerHTML=`<a class="card tutor reveal" href="${linkPerfil(tutor)}"><div class="av">${img(tutor)}</div><div><small>TUTOR</small><h3>${tutor.titulo} ${esc(tutor.nome)}</h3><span style="color:var(--muted)">${tutor.email}</span></div></a>`;
+const mem=papel=>PESSOAS.filter(p=>p.papel===papel).map(p=>`<a class="member" href="${linkPerfil(p)}"><div class="av">${img(p)}</div><div><b>${esc(p.nome)}</b><span>desde ${p.inicio}</span></div><span class="go">→</span></a>`).join("");
+$("#m-b").innerHTML=mem("bolsista"); $("#m-nb").innerHTML=mem("nao-bolsista");
+$("#n-b").textContent=PESSOAS.filter(p=>p.papel==="bolsista").length;
+$("#n-nb").textContent=PESSOAS.filter(p=>p.papel==="nao-bolsista").length;
+const alum=papel=>PESSOAS.filter(p=>p.papel===papel).map(p=>`<a href="${linkPerfil(p)}">${img(p)}<div><b>${esc(p.nome)}</b><span>${p.inicio} – ${p.fim}</span></div></a>`).join("");
+$("#ex-tut").innerHTML=alum("ex-tutor"); $("#ex-pet").innerHTML=alum("ex-petiano");
 $("#yr").textContent=new Date().getFullYear();
 
 /* tabs */
