@@ -61,13 +61,13 @@ const PESSOAS = [
 /* area: pura | apl | edu   ·   grupo: atual (pesquisas em andamento) | ex (pesquisas anteriores) */
 const PESQUISAS = [
   { titulo: "Geometrias Não Euclidianas: Grafos e a construção teórica de um braço robótico", estudante: "Enrique Barbosa Oliveira", orientador: "Túlio Vales Deslandes Ferreira", area: "apl", grupo: "atual" },
-  { titulo: "O Ensino de Matemática para Estudantes com Síndrome de Down", estudante: "Carolina Silva Alves", orientador: "Ana Cláudia Molina Zaqueu Xavier", area: "edu", grupo: "atual" },
+  { titulo: "O Ensino de Matemática para Estudantes com Síndrome de Down", estudante: "Carolina Silva Alves", orientador: "Ana Cláudia Molina Zaqueu Xavier", area: "edu", grupo: "ex" },
   { titulo: "Clássicos da Teoria Topológica de Coincidências", estudante: "Kaic Porfírio Almeida", orientador: "Marcio Colombo Fenille", area: "pura", grupo: "atual" },
-  { titulo: "Tecendo Histórias e Desafios da Implementação da Educação Inclusiva no Brasil", estudante: "Inaya Faria Nomura", orientador: "Ana Cláudia Molina Zaqueu Xavier", area: "edu", grupo: "atual" },
+  { titulo: "Tecendo Histórias e Desafios da Implementação da Educação Inclusiva no Brasil", estudante: "Inaya Faria Nomura", orientador: "Ana Cláudia Molina Zaqueu Xavier", area: "edu", grupo: "ex" },
   { titulo: "Classificação e Construção Dinâmica dos Poliedros de Catalan no Aplicativo GeoGebra", estudante: "Amanda Florentino de Araujo", orientador: "Edson Agustini", area: "pura", grupo: "atual" },
   { titulo: "Explorando Teoremas de Ponto Fixo em Espaços Métricos e suas Aplicações Práticas", estudante: "Joangelo Marins Alves", orientador: "Ana Paula Tremura Galves", area: "pura", grupo: "atual" },
   { titulo: "Estudo e Implementação Computacional do Método das Linhas para Resolver a Equação de Difusão Unidimensional", estudante: "Thamires Sartori Pereira", orientador: "Santos Alberto Enriquez Remigio", area: "apl", grupo: "atual" },
-  { titulo: "Introdução à Teoria de Reticulados de Banach", estudante: "Lorena Bezerra de Almeida", orientador: "Elisa Regina dos Santos", area: "pura", grupo: "atual" },
+  { titulo: "Introdução à Teoria de Reticulados de Banach", estudante: "Lorena Bezerra de Almeida", orientador: "Elisa Regina dos Santos", area: "pura", grupo: "ex" },
   { titulo: "Cálculo Analítico e Numérico dos Autovalores e Autovetores de Matrizes", estudante: "Gabriel Melo Gomes Pereira", orientador: "Santos Alberto Enriquez Remigio", area: "apl", grupo: "atual" },
   { titulo: "Funções contínuas que não possuem derivada em nenhum ponto", estudante: "Elmira Rosa Silva de Melo", orientador: "Elisa Regina dos Santos", area: "pura", grupo: "atual" },
 

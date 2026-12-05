@@ -179,6 +179,17 @@
   .group-photo img{width:100%;display:block;aspect-ratio:21/9;object-fit:cover;object-position:center 40%}
   .group-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;background:linear-gradient(transparent,rgba(7,7,12,.9));font-size:.9rem;color:var(--muted)}
 
+  .years{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+  .year{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.2s}
+  .year:hover{border-color:#3a3a5c}
+  .year b{font-family:"Space Grotesk";font-size:1.5rem;min-width:62px}
+  .year .links2{display:flex;gap:8px;flex-wrap:wrap}
+  .year a{font-size:.8rem;text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--text);transition:.2s;white-space:nowrap}
+  .year a.rel{background:rgba(255,79,163,.1);border-color:rgba(255,79,163,.35)}
+  .year a.pla{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.3)}
+  .year a:hover{transform:translateY(-1px);border-color:var(--pink)}
+  .year .soon{font-size:.78rem;color:var(--muted)}
+
   @media (max-width:900px){
     .hero-grid,.about-grid{grid-template-columns:1fr}
     .canvas-box{max-width:340px;order:-1}
@@ -360,9 +371,10 @@
       </div>
       <div class="cta" style="margin-top:0">
         <a class="btn btn-primary" href="docs/regimento-interno-2026.pdf" target="_blank" rel="noopener">📄 Regimento Interno (2026)</a>
-        <a class="btn btn-ghost" href="https://sites.google.com/view/petmatematicaufu/relat%C3%B3riosplanejamentos" target="_blank" rel="noopener">Relatórios e planejamentos ↗</a>
       </div>
     </div>
+    <h3 class="group-title reveal">Relatórios e planejamentos anuais</h3>
+    <div class="years reveal" id="years"></div>
   </div>
 </section>
 
@@ -408,29 +420,28 @@
 /* ---------- DADOS ---------- */
 const ATIV = {
   extensao:[
-    ["IC","Mostra IC","Evento do IME onde estudantes de graduação apresentam seus trabalhos de iniciação científica e treinam a comunicação oral."],
+    ["IC","Mostra IC","Evento do IME onde estudantes de graduação apresentam seus trabalhos de iniciação científica e treinam a comunicação oral.","mostra-ic"],
     ["Σ","SEMAT e SEMEST","Semana regional de Matemática e Estatística, organizada todo segundo semestre com o IME. O PET atua no planejamento, divulgação e execução."],
-    ["♟","Jogos de Tabuleiros Modernos","Encontros semestrais com professores da FAMAT e o “Mestre dos Jogos” para apresentar jogos de tabuleiro modernos à comunidade."],
+    ["♟","Jogos de Tabuleiros Modernos","Encontros semestrais com professores da FAMAT e o “Mestre dos Jogos” para apresentar jogos de tabuleiro modernos à comunidade.","jogos-de-tabuleiro"],
     ["🏫","Vem Pra UFU","Escolas de ensino médio visitam a UFU para conhecer os cursos. Participamos de todas as etapas com o IME, o DA e o PIBID."],
     ["X","X ENAPETMAT","Encontro nacional dos grupos PET de Matemática, com troca de experiências, palestras e minicurso gratuito para estudantes da UFU."],
     ["∪","InterPET","Grupo que reúne os PETs da UFU em reuniões periódicas, com integração e projetos conjuntos para a comunidade."],
     ["🎒","PETMAT na Escola","Junto ao “UFU na Escola”, levamos informações sobre a universidade a escolas públicas de Uberlândia."],
-    ["🎁","Natal Matemágico","Adotamos cartinhas de crianças ao Papai Noel nos Correios; petianos, professores e servidores doam os presentes."]
+    ["🎁","Natal Matemágico","Adotamos cartinhas de crianças ao Papai Noel nos Correios; petianos, professores e servidores doam os presentes.","natal-matemagico"]
   ],
   ensino:[
-    ["∫","Apoio Acadêmico","Revisão de conteúdos do ensino fundamental e médio usados nas disciplinas iniciais, para reduzir reprovações e evasão nos primeiros períodos."],
-    ["TeX","Minicurso de LaTeX","Curso anual aberto a toda a graduação da UFU sobre LaTeX, a ferramenta para escrever textos e apresentações matemáticas."],
-    ["?","Monitoria PET Matemática (MPM)","Plantões semanais em que petianos tiram dúvidas de disciplinas da graduação, para estudantes de todos os períodos."]
+    ["∫","Apoio Acadêmico","Revisão de conteúdos do ensino fundamental e médio usados nas disciplinas iniciais, para reduzir reprovações e evasão nos primeiros períodos.","apoio-academico"],
+    ["TeX","Minicurso de LaTeX","Curso anual aberto a toda a graduação da UFU sobre LaTeX, a ferramenta para escrever textos e apresentações matemáticas.","minicurso-latex"],
+    ["?","Monitoria PET Matemática (MPM)","Plantões semanais em que petianos tiram dúvidas de disciplinas da graduação, para estudantes de todos os períodos.","monitoria-mpm"]
   ],
   outras:[
-    ["ε","ε - Arte","Projeto que aproxima a matemática da arte.","atividades/%CE%B5-arte"],
-    ["∎","Como Queríamos Demonstrar (CQD)","Projeto do grupo dedicado às demonstrações matemáticas.","atividades/como-quer%C3%ADamos-demonstrar-cqd"],
-    ["💬","Mat - Papo","Conversas sobre matemática.","atividades/mat-papo"],
-    ["∞","Math Meetings","Encontros de matemática do grupo.","atividades/math-meetings"]
+    ["ε","ε - Arte","Uma vez por mês, uma dupla de petianos apresenta ao grupo algo de arte ou cultura: filme, música, pintura, moda…","e-arte"],
+    ["∎","Como Queríamos Demonstrar (CQD)","Grupos de estudo em três níveis (cálculo/análise, álgebra linear e álgebra), com apoio de professores do IME.","cqd"],
+    ["💬","Mat - Papo","Conversa informal entre estudantes e professores sobre a vida acadêmica, incluindo temas de ações afirmativas.","mat-papo"],
+    ["∞","Math Meetings","Encontros mensais em que o grupo pratica inglês com dinâmicas, jogos e discussões.","math-meetings"]
   ]
 };
 const COLORS=["var(--pink)","var(--violet)","var(--cyan)","var(--yellow)","var(--green)"];
-const BASE="https://sites.google.com/view/petmatematicaufu/";
 
 /* ---------- RENDER ---------- */
 const $=s=>document.querySelector(s);
@@ -438,7 +449,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 for(const k in ATIV){
   $("#"+k).innerHTML=ATIV[k].map(([ic,t,d,link],i)=>{
     const c=COLORS[i%COLORS.length];
-    return `<div class="card act"><div class="ico" style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${ic}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${link?`<a href="${BASE+link}" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;color:${c};font-size:.88rem;text-decoration:none">Saiba mais ↗</a>`:""}</div>`;
+    return `<div class="card act"><div class="ico" style="background:color-mix(in srgb,${c} 16%,transparent);color:${c}">${ic}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${link?`<a href="atividade.html?id=${link}" style="display:inline-block;margin-top:12px;color:${c};font-size:.88rem;text-decoration:none">Saiba mais →</a>`:""}</div>`;
   }).join("");
 }
 const img=(p,alt)=>`<img src="${p.foto}" alt="${esc(alt||p.nome)}" loading="lazy">`;
@@ -456,6 +467,14 @@ $("#n-nb").textContent=PESSOAS.filter(p=>p.papel==="nao-bolsista").length;
 const alum=papel=>PESSOAS.filter(p=>p.papel===papel).map(p=>`<a href="${linkPerfil(p)}">${img(p)}<div><b>${esc(p.nome)}</b><span>${p.inicio} – ${p.fim}</span></div></a>`).join("");
 $("#ex-tut").innerHTML=alum("ex-tutor"); $("#ex-pet").innerHTML=alum("ex-petiano");
 $("#yr").textContent=new Date().getFullYear();
+/* relatórios e planejamentos: arquivos em docs/relatorio-ANO.pdf e docs/planejamento-ANO.pdf */
+const DOCS={relatorio:[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],planejamento:[2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]};
+const anos=[...new Set([...DOCS.relatorio,...DOCS.planejamento])].sort((a,b)=>b-a);
+$("#years").innerHTML=anos.map(y=>{
+  const r=DOCS.relatorio.includes(y)?`<a class="rel" href="docs/relatorio-${y}.pdf" target="_blank" rel="noopener">📊 Relatório</a>`:"";
+  const p=DOCS.planejamento.includes(y)?`<a class="pla" href="docs/planejamento-${y}.pdf" target="_blank" rel="noopener">🗓️ Planejamento</a>`:"";
+  return `<div class="year"><b>${y}</b><div class="links2">${r}${p}</div></div>`;
+}).join("");
 
 /* tabs */
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{

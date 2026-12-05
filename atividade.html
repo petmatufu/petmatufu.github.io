@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividade · PET Matemática UFU</title>
+<meta name="theme-color" content="#07070c">
+<link rel="icon" href="fotos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#07070c;--bg2:#0d0d16;--panel:#12121d;--line:#23233a;--text:#ececf4;--muted:#9a9ab5;
+    --pink:#ff4fa3;--violet:#8b5cf6;--cyan:#22d3ee;--grad:linear-gradient(120deg,var(--pink),var(--violet) 55%,var(--cyan));--r:18px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;line-height:1.15}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  nav{border-bottom:1px solid var(--line);background:rgba(7,7,12,.8);backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Space Grotesk";font-weight:700}
+  .logo img{width:32px;height:32px;object-fit:contain}
+  .back{color:var(--muted);text-decoration:none;font-size:.92rem;padding:8px 14px;border:1px solid var(--line);border-radius:10px;transition:.2s}
+  .back:hover{color:var(--pink);border-color:var(--pink)}
+
+  .banner{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+  .banner .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.45;transform:scale(1.03)}
+  .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 5%,rgba(7,7,12,.55) 60%,rgba(7,7,12,.35))}
+  .banner .wrap{position:relative;z-index:1;padding-bottom:40px;width:100%}
+  .sym{width:64px;height:64px;border-radius:16px;background:var(--grad);display:grid;place-items:center;color:#07070c;font-family:"Space Grotesk";font-weight:700;font-size:1.7rem;margin-bottom:18px;box-shadow:0 18px 50px -14px rgba(255,79,163,.6)}
+  .tag{display:inline-block;font-family:"JetBrains Mono";font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+  .banner h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+
+  .layout{display:grid;grid-template-columns:1fr 280px;gap:48px;padding:48px 0 80px}
+  .block{margin-bottom:34px}
+  .block h2{font-size:1.35rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+  .block h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--grad)}
+  .block p{color:#c9c9dc;font-size:1.02rem}
+  .block ul{list-style:none;display:grid;gap:8px}
+  .block li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:#d6d6e6}
+  .links{display:flex;flex-wrap:wrap;gap:10px}
+  .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-size:.92rem;transition:.2s}
+  .links a:hover{border-color:var(--pink);color:var(--pink);transform:translateY(-1px)}
+  .eds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .ed{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .ed b{font-family:"Space Grotesk";font-weight:500}
+  .ed .links a{padding:6px 10px;font-size:.8rem}
+  .ed .none{font-size:.78rem;color:var(--muted)}
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .people>a,.people>div{display:flex;align-items:center;gap:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;transition:.2s}
+  .people>a:hover{border-color:var(--pink)}
+  .people img{width:42px;height:42px;border-radius:10px;object-fit:cover}
+  .people b{font-size:.9rem;font-weight:600;line-height:1.25}
+  .people small{display:block;color:var(--muted);font-size:.74rem}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .gallery button{border:0;padding:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+  .gallery button:hover img{transform:scale(1.05)}
+  .caption{color:var(--muted);font-size:.88rem;margin-top:10px}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:12px}
+
+  aside h3{font-size:1rem;color:var(--muted);font-family:"JetBrains Mono";font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;font-size:.78rem}
+  aside .others{display:grid;gap:8px;position:sticky;top:90px}
+  aside a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:.9rem;transition:.2s;background:var(--bg2)}
+  aside a:hover{border-color:var(--pink)}
+  aside a.cur{border-color:var(--pink);background:rgba(255,79,163,.08)}
+  aside .mini{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--panel);font-family:"Space Grotesk";font-weight:700;font-size:.85rem;flex-shrink:0}
+  footer{color:var(--muted);font-size:.85rem;padding:0 0 40px;text-align:center;border-top:1px solid var(--line);padding-top:30px}
+  @media (max-width:860px){.layout{grid-template-columns:1fr}aside .others{position:static}.banner{min-height:280px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="index.html" class="logo"><img src="fotos/logo.png" alt="Logo PETMAT">PET Matemática</a>
+  <a href="index.html#atividades" class="back">← Atividades</a>
+</div></nav>
+<main id="main"></main>
+<footer>PET Matemática · Universidade Federal de Uberlândia · <a href="mailto:petmat@ime.ufu.br">petmat@ime.ufu.br</a></footer>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script src="data.js"></script>
+<script src="atividades.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const a=atividadePorId(new URLSearchParams(location.search).get("id"));
+const main=document.getElementById("main");
+const linkBtns=ls=>`<div class="links">${ls.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`;
+if(!a){
+  main.innerHTML=`<div class="wrap" style="padding:120px 0;text-align:center"><h1>Atividade não encontrada</h1><p style="margin:20px 0"><a class="back" href="index.html#atividades">← Voltar para atividades</a></p></div>`;
+}else{
+  document.title=a.nome+" · PET Matemática UFU";
+  const blocos=a.blocos.map(b=>{
+    let body="";
+    if(b.p) body=`<p>${esc(b.p)}</p>`;
+    if(b.lista) body=`<ul>${b.lista.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+    if(b.links) body=linkBtns(b.links);
+    if(b.edicoes) body=`<div class="eds">${b.edicoes.map(([n,ls])=>`<div class="ed"><b>${esc(n)}</b>${ls.length?linkBtns(ls):'<span class="none">sem material</span>'}</div>`).join("")}</div>`;
+    if(b.pessoas) body=`<div class="people">${b.pessoas.map(n=>{const p=pessoaPorNome(n);return p?`<a href="${linkPerfil(p)}"><img src="${p.foto}" alt=""><div><b>${esc(p.nome)}</b><small>${PAPEIS[p.papel]}</small></div></a>`:`<div><b>${esc(n)}</b></div>`}).join("")}</div>`;
+    return `<section class="block">${b.t?`<h2>${esc(b.t)}</h2>`:""}${body}</section>`;
+  }).join("");
+  const fotos=Array.from({length:a.fotos},(_,i)=>`atividades/${a.id}-${i+1}.jpg`);
+  const gal=fotos.length?`<section class="block"><h2>Galeria de fotos</h2><div class="gallery">${fotos.map(f=>`<button data-src="${f}"><img src="${f}" alt="Foto da atividade ${esc(a.nome)}" loading="lazy"></button>`).join("")}</div>${a.legendaFotos?`<p class="caption">${esc(a.legendaFotos)}</p>`:""}</section>`:"";
+  const others=ATIVIDADES.map(o=>`<a href="atividade.html?id=${o.id}" class="${o.id===a.id?"cur":""}"><span class="mini">${o.simbolo}</span>${esc(o.nome)}</a>`).join("");
+  main.innerHTML=`
+    <header class="banner"><div class="bg" style="background-image:url(atividades/${a.id}-banner.jpg)"></div>
+      <div class="wrap"><div class="sym">${a.simbolo}</div><span class="tag">${a.tipo}</span><h1>${esc(a.nome)}</h1></div></header>
+    <div class="wrap layout"><div>${blocos}${gal}</div>
+      <aside><div class="others"><h3>Outras atividades</h3>${others}</div></aside></div>`;
+  const lb=document.getElementById("lb");
+  document.querySelectorAll(".gallery button").forEach(b=>b.onclick=()=>{lb.querySelector("img").src=b.dataset.src;lb.classList.add("open")});
+  lb.onclick=()=>lb.classList.remove("open");
+  addEventListener("keydown",e=>{if(e.key==="Escape")lb.classList.remove("open")});
+}
+</script>
+</body>
+</html>
